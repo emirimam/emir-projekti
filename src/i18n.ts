@@ -72,6 +72,7 @@ export const ui = {
       copied: 'Adresa kopirana',
     },
     synced: 'Lista se osvježava sa Vercela. Zadnja provjera:',
+    repairLink: 'Servisni izvještaj: popravak touch tastera na Gorenje WD10514',
     today: 'danas',
   },
   en: {
@@ -134,6 +135,7 @@ export const ui = {
       copied: 'Address copied',
     },
     synced: 'This list syncs from Vercel. Last checked:',
+    repairLink: 'Repair report (in Bosnian): Gorenje WD10514 touch buttons',
     today: 'today',
   },
 } as const;

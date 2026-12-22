@@ -1,0 +1,199 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const title = 'Popravak touch tastera Gorenje WD10514 – Hisense ploča 2016909 | Emir Imamovic';
+const description =
+  'Gorenje WD10514 (WDBL1014V): prestalo raditi svih 6 touch tastera. Uzrok: prekinuta masa (GND) na touch čipu SH79F9662M na Hisense ploči 2016909. Dijagnostika i popravak.';
+const keywords =
+  'Gorenje WD10514, WDBL1014V, Hisense 2016909, K2016909, HK2016909, 380-B17016E, HT-PCB-380-B17016B-D-V02, SH79F9662M, Sinowealth, touch tasteri ne rade, veš mašina ne reaguju tasteri, popravak upravljačke ploče, washer dryer touch buttons not working, Gorenje touch panel repair, Hisense WDBL8014V, 734401';
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Popravak touch tastera na Gorenje WD10514: prekinuta masa na touch čipu SH79F9662M",
+  "description": "Na mašini za pranje i sušenje Gorenje WD10514 (tip WDBL1014V) istovremeno je prestalo raditi svih 6 touch tastera. Uzrok je bio prekid mase (GND) na touch čipu SH79F9662M na Hisense ploči 2016909.",
+  "inLanguage": "bs",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {"@type": "Person", "name": "Emir Imamovic", "url": "https://emir-projekti.vercel.app/"},
+  "image": "https://emir-projekti.vercel.app/popravak-gorenje-wd10514/img/og-popravak-gorenje-wd10514.jpg",
+  "keywords": "Gorenje WD10514, WDBL1014V, Hisense 2016909, K2016909, 380-B17016E, SH79F9662M, Sinowealth, touch tasteri ne rade, popravak upravljačke ploče",
+  "video": {
+    "@type": "VideoObject",
+    "name": "Gorenje WD10514 – touch tasteri rade nakon popravka mase na čipu SH79F9662M",
+    "description": "Hisense ploča 2016909 testirana na stolu sa 12 V nakon što je touch čipu SH79F9662M dovedena masa (GND) žicom.",
+    "thumbnailUrl": "https://emir-projekti.vercel.app/popravak-gorenje-wd10514/img/video-poster.jpg",
+    "contentUrl": "https://emir-projekti.vercel.app/video/popravak-gorenje-wd10514.mp4",
+    "uploadDate": "2026-12-22",
+    "duration": "PT17S"
+  },
+  "about": [
+    {"@type": "Product", "name": "Gorenje WD10514", "model": "WDBL1014V", "brand": {"@type": "Brand", "name": "Gorenje"}},
+    {"@type": "Product", "name": "Hisense upravljačka ploča 2016909 (K2016909)", "brand": {"@type": "Brand", "name": "Hisense"}}
+  ]
+};
+---
+
+<Base
+  lang="bs"
+  title={title}
+  description={description}
+  ogType="article"
+  ogImage="/popravak-gorenje-wd10514/img/og-popravak-gorenje-wd10514.jpg"
+  ogImageAlt="Hisense upravljačka ploča 2016909 iz mašine Gorenje WD10514"
+  alternates={false}
+>
+  <Fragment slot="head">
+    <meta name="keywords" content={keywords} />
+    <meta property="article:published_time" content="2026-12-22" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+
+  <nav class="wrap top" aria-label="Navigacija">
+    <a href="/">← Emir Imamovic · projekti</a>
+    <span>Lukavac, BiH</span>
+  </nav>
+
+<article class="wrap rep" id="projekti">
+<h1>Gorenje WD10514: prestali raditi svi touch tasteri. Uzrok: prekinuta masa na touch čipu</h1>
+<p class="meta">Servisni izvještaj · 22. decembar 2026. · Emir Imamovic</p>
+
+<div class="tldr">
+  <p><strong>Ukratko:</strong> na mašini za pranje i sušenje <strong>Gorenje WD10514</strong> (tip <code>WDBL1014V</code>) odjednom je prestalo raditi svih 6 touch tastera, a displej, birač programa i ostali tasteri su radili. Upravljačka ploča je Hisense <code>2016909</code>. Kvar je bio <strong>prekid mase (GND) na touch čipu <code>SH79F9662M</code></strong>. Masa je dovedena žicom direktno s GND pina konektora i tasteri sada rade. Nova ploča nije bila potrebna.</p>
+</div>
+
+<figure>
+  <img src="/popravak-gorenje-wd10514/img/02-ploca-prednja-strana-hisense-2016909.jpg" width="1600" height="901" alt="Prednja strana Hisense upravljačke ploče 2016909 iz Gorenje WD10514: LED displej, touch opruge S1–S6 i okretni birač programa" loading="eager">
+  <figcaption>Prednja strana ploče: LED displej, šest touch opruga (S1–S6) i okretni birač programa.</figcaption>
+</figure>
+
+<h2>Simptom</h2>
+<ul>
+  <li>Svih 6 kapacitivnih touch tastera prestalo je reagovati <strong>u istom trenutku</strong>.</li>
+  <li>Sve ostalo je radilo: displej, okretni birač (enkoder), dva fizička tastera i komunikacija s glavnom pločom.</li>
+  <li>Dječja brava nije bila uzrok, a ni reset iz struje nije pomogao.</li>
+</ul>
+<p>Kad otkažu svi tasteri odjednom, a sve ostalo radi, kvar skoro sigurno nije u oprugama ili masci. Šest kontakata se ne pokvari istovremeno. Treba tražiti nešto što je <strong>zajedničko</strong> svim tasterima: napajanje ili masu touch kola.</p>
+
+<h2>Oprema i čipovi</h2>
+<div class="tablebox">
+<table>
+  <tr><th>Mašina</th><td>Gorenje WD10514, tip <code>WDBL1014V</code>, pranje 10 kg / sušenje 7 kg, 1400 o/min</td></tr>
+  <tr><th>Kataloški broj mašine</th><td>Art. No. <code>734401/01</code></td></tr>
+  <tr><th>Upravljačka ploča (displej + touch)</th><td>Hisense, <code>HT-PCB-380-B17016B-D-V02</code>, naljepnica <code>NO. 2016909</code>, <code>H&amp;T 380-B17016E</code>, <code>HW:A SW:V29</code></td></tr>
+  <tr><th>Rezervni dio (nova ploča)</th><td><code>K2016909</code> / <code>HK2016909</code>, odgovara i za Gorenje WD10514DE i Hisense WDBL8014V</td></tr>
+  <tr><th>Touch čip (uzrok kvara)</th><td><strong>Sinowealth <code>SH79F9662M</code></strong>, 8051 mikrokontroler s touch kanalima, oznaka serije <code>1803-E</code></td></tr>
+  <tr><th>Glavni mikrokontroler</th><td><code>IC4</code>, LQFP-64 (oznaka obrisana)</td></tr>
+  <tr><th>Memorija</th><td><code>IC3</code>, 8-pinski čip, najvjerovatnije EEPROM</td></tr>
+  <tr><th>Naponski regulator</th><td><code>IC2</code>, kućište s metalnim jezičkom na masi (tip 78M05)</td></tr>
+  <tr><th>Tranzistor N1</th><td>Digitalni NPN tranzistor, SMD oznaka <code>43</code> (DTC143X)</td></tr>
+  <tr><th>LED displej</th><td>ARKLED <code>STT2171009WT-HX-B4</code></td></tr>
+  <tr><th>Konektori</th><td><code>CN5</code>: +12V, GND, TXD, RXD (veza s glavnom pločom); <code>CN4</code> i <code>CN7</code>: +5V, GND</td></tr>
+</table>
+</div>
+
+<figure>
+  <img src="/popravak-gorenje-wd10514/img/01-naljepnica-gorenje-wd10514.jpg" width="1065" height="585" alt="Naljepnica mašine Gorenje WD10514, tip WDBL1014V, Art. No. 734401/01" loading="lazy">
+  <figcaption>Naljepnica mašine: model WD10514, tip WDBL1014V, Art. No. 734401/01.</figcaption>
+</figure>
+
+<figure>
+  <img src="/popravak-gorenje-wd10514/img/03-ploca-straznja-strana-hisense-380-b17016e.jpg" width="1600" height="901" alt="Stražnja strana Hisense ploče s naljepnicom NO. 2016909, H&amp;T 380-B17016E, HW:A SW:V29 i konektorom CN5" loading="lazy">
+  <figcaption>Stražnja strana: naljepnica 2016909 / 380-B17016E i konektor CN5 (+12V, GND, TXD, RXD).</figcaption>
+</figure>
+
+<h2>Dijagnostika korak po korak</h2>
+<p>Zapisujem i korake koji nisu donijeli rješenje, jer su i oni dio dijagnoze: svaki je isključio jednu mogućnost.</p>
+<ol class="steps">
+  <li><strong>Opruge i maska.</strong> Opruge S4–S6 su bile nakrivljene, a oko podnožja S2–S5 bilo je naslaga. Opruge su ispravljene, podnožja očišćena izopropil alkoholom. <span class="dead">Nije pomoglo.</span></li>
+  <li><strong>Vizuelni pregled.</strong> Lemovi na IC4 i IC3, kondenzatori i konektori bili su uredni, bez oksidacije i naduvenih kondenzatora. <span class="dead">Bez nalaza.</span></li>
+  <li><strong>Napajanje touch dijela.</strong> Na regulatoru IC2 bilo je 0 V na svim nožicama, a zujalica između +12V na konektoru i ulaza IC2 samo bi kratko pisnula, jer su se punili kondenzatori. <span class="dead">Trag je vodio ka napajanju, ali nije bio konačan.</span></li>
+  <li><strong>Tranzistor N1.</strong> SMD oznaka <code>43</code> je digitalni tranzistor DTC143X s ugrađenim otpornicima. 11 V na izlazu i 0 V na ulazu značilo je da je tranzistor <em>ispravan, ali isključen</em>, a ne pregorio. Diodni test u ploči na ovakvom tranzistoru daje zbunjujuće rezultate.</li>
+  <li><strong>Prazna mjesta na ploči.</strong> Pozicije P203, N203, N204, D401 i slične bez komponenti su <em>fabrički prazne</em>. Ista ploča se koristi za više modela, a neki putevi su premošteni 0 Ω otpornicima (RJ…).</li>
+  <li><strong>Test na stolu.</strong> Ploča je napajana sa 12 V direktno na CN5, bez mašine. Pali se normalno, a nakon 40–50 s prijavi grešku <code>F21</code>. To je očekivano, jer nema glavne ploče s kojom komunicira preko TXD/RXD.</li>
+  <li><strong>Touch čip.</strong> Ispod silikona pored displeja pronađen je <code>SH79F9662M</code> (Sinowealth), poseban mikrokontroler koji očitava opruge i šalje rezultat glavnom procesoru. Mjerenjem kontinuiteta od njegove GND nožice do mase konektora <span class="result">pronađen je prekid mase.</span></li>
+</ol>
+
+<figure>
+  <img src="/popravak-gorenje-wd10514/img/04-touch-opruge-s1-s5.jpg" width="1600" height="1511" alt="Kapacitivne touch opruge S1–S5 na Hisense ploči 2016909, nakrivljene opruge i silikon pored LED displeja" loading="lazy">
+  <figcaption>Touch opruge S1–S5. Silikon pored displeja pokriva touch čip.</figcaption>
+</figure>
+
+<figure>
+  <img src="/popravak-gorenje-wd10514/img/05-ic4-mikrokontroler-ic3-eeprom.jpg" width="1600" height="1511" alt="Glavni mikrokontroler IC4 u LQFP-64 kućištu i 8-pinski EEPROM IC3 na Hisense ploči" loading="lazy">
+  <figcaption>IC4 (glavni mikrokontroler, LQFP-64) i IC3 (EEPROM). Oznake su obrisane.</figcaption>
+</figure>
+
+<figure class="tall">
+  <img src="/popravak-gorenje-wd10514/img/07-ploca-test-na-stolu.jpg" width="901" height="1600" alt="Hisense ploča 2016909 na stolu tokom testiranja sa 12 V napajanjem" loading="lazy">
+  <figcaption>Cijela ploča tokom testiranja na stolu.</figcaption>
+</figure>
+
+<h2>Uzrok i rješenje</h2>
+<figure>
+  <img src="/popravak-gorenje-wd10514/img/06-touch-cip-sh79f9662m-sinowealth.jpg" width="1600" height="901" alt="Touch čip Sinowealth SH79F9662M na Gorenje WD10514 ploči, kvar: prekinuta masa GND" loading="lazy">
+  <figcaption>Touch čip Sinowealth SH79F9662M. Njegova masa (GND) bila je prekinuta.</figcaption>
+</figure>
+<p><strong>Uzrok:</strong> touch čip <code>SH79F9662M</code> nije imao vezu s masom (GND). Bez mase čip ne radi, pa ne radi nijedan touch taster, a sve ostalo na ploči radi normalno jer ne zavisi od tog čipa.</p>
+<p><strong>Rješenje:</strong> masa je dovedena tankom žicom <strong>direktno s GND pina konektora</strong> do GND nožice touch čipa. Nakon toga su svih 6 tastera proradili.</p>
+<p>Na kraju se popravljeno mjesto učvršćuje <strong>neutralnim silikonom</strong> (na tubi piše „neutral”, ne miriše na sirće), da žica ne puca od vibracija mašine. Acetatni silikon nagriza bakar i lemove, pa ga za elektroniku ne treba koristiti.</p>
+
+<h2>Video</h2>
+<figure>
+<video controls muted loop playsinline preload="metadata" width="568" height="320" poster="/popravak-gorenje-wd10514/img/video-poster.jpg">
+  <source src="/video/popravak-gorenje-wd10514.mp4" type="video/mp4">
+  Vaš preglednik ne podržava video.
+</video>
+<figcaption>Ploča nakon popravka, test na stolu sa 12 V: dodir na opruge mijenja program i postavke, a vidi se i dodana žica za masu.</figcaption>
+</figure>
+
+<h2>Šta naučiti iz ovog kvara</h2>
+<ul>
+  <li><strong>Svi tasteri otkažu odjednom, a ostalo radi:</strong> provjeriti napajanje <em>i masu</em> touch čipa prije nego što se kupi nova ploča (originalna ploča K2016909 košta oko 110 €).</li>
+  <li><strong>Masa je isto spoj.</strong> Lako je mjeriti samo napon, a zaboraviti kontinuitet GND-a od čipa do konektora.</li>
+  <li><strong>Prazna mjesta na ploči nisu nužno otpali dijelovi.</strong> Ravni, ujednačeni padovi znače da tu nikad nije bilo komponente.</li>
+  <li><strong>Greška na stolu nije uvijek kvar.</strong> Ploča bez glavne ploče prijavi grešku komunikacije (ovdje <code>F21</code>).</li>
+</ul>
+
+<div class="note">
+  <strong>Napomena:</strong> ovo je opis mog popravka, a ne servisno uputstvo. Prije otvaranja mašinu isključite iz struje i zatvorite vodu. Upravljačku ploču na stolu testirajte isključivo niskim naponom (12 V) i pazite na polaritet.
+</div>
+
+<h2>Ključne riječi</h2>
+<p>
+  <span class="tag">Gorenje WD10514</span><span class="tag">WDBL1014V</span><span class="tag">Gorenje 734401</span><span class="tag">Hisense 2016909</span><span class="tag">K2016909</span><span class="tag">HK2016909</span><span class="tag">380-B17016E</span><span class="tag">HT-PCB-380-B17016B-D-V02</span><span class="tag">SH79F9662M</span><span class="tag">Sinowealth</span><span class="tag">Hisense WDBL8014V</span><span class="tag">touch tasteri ne rade</span><span class="tag">veš mašina ne reaguju tasteri</span><span class="tag">popravak upravljačke ploče</span><span class="tag">washer dryer touch buttons not working</span><span class="tag">Gorenje touch panel repair</span>
+</p>
+</article>
+
+  <footer class="wrap foot">
+    <p>© 2026 Emir Imamovic, Lukavac, Bosna i Hercegovina · <a href="/">Svi projekti</a></p>
+  </footer>
+</Base>
+
+<style>
+  .top { display: flex; justify-content: space-between; gap: 12px; padding-block: 1.5rem 1rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: var(--step--1); }
+  .top a { text-decoration: none; }
+  .top, .foot { max-width: 52rem; }
+  .rep { max-width: 52rem; padding-bottom: 3rem; }
+  .rep h1 { font-size: var(--step-3); line-height: 1.15; letter-spacing: -0.02em; margin: 2rem 0 0.5rem; }
+  .rep h2 { font-size: var(--step-2); margin: 2.75rem 0 0.75rem; letter-spacing: -0.01em; }
+  .meta { color: var(--muted); font-size: var(--step--1); margin: 0 0 1.25rem; }
+  .tldr { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--brine); border-radius: 0 10px 10px 0; padding: 1rem 1.15rem; margin: 1.25rem 0; }
+  .tldr p { margin: 0; }
+  figure { margin: 1.5rem 0; }
+  figure img, video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+  video { max-height: 80vh; }
+  figcaption { color: var(--muted); font-size: var(--step--1); margin-top: 0.5rem; }
+  .tall img { max-width: 28rem; margin-inline: auto; }
+  .tablebox { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin: 0.75rem 0; }
+  th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; width: 38%; }
+  code { background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 0.9em; }
+  ol.steps { padding-left: 1.4rem; }
+  ol.steps li { margin: 0 0 0.9rem; }
+  .tag { display: inline-block; margin: 0 6px 8px 0; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: var(--step--1); color: var(--muted); background: var(--surface); }
+  .result { color: var(--brine); font-weight: 600; }
+  .dead { color: var(--muted); }
+  .note { border: 1px solid var(--line); border-left: 4px solid var(--cat-iznajmljivanje); border-radius: 0 10px 10px 0; padding: 0.9rem 1rem; background: var(--surface); font-size: 0.95rem; margin: 1.5rem 0; }
+  .foot { border-top: 1px solid var(--line); padding-block: 1.25rem 3rem; color: var(--muted); font-size: var(--step--1); }
+</style>
