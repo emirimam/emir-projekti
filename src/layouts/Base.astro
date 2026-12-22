@@ -10,11 +10,27 @@ interface Props {
   description?: string;
   /** false za stranice koje ne treba indeksirati (npr. 404). */
   index?: boolean;
+  /** Putanja OG slike (npr. /clanak/img/og.jpg); podrazumijevano /og-{lang}.png. */
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  /** false za stranice koje postoje samo na jednom jeziku (bez hreflang veza na početnu). */
+  alternates?: boolean;
 }
-const { lang, title = ui[lang].title, description = ui[lang].description, index = true } = Astro.props;
+const {
+  lang,
+  title = ui[lang].title,
+  description = ui[lang].description,
+  index = true,
+  ogImage: ogImagePath,
+  ogImageAlt = ui[lang].ogAlt,
+  ogType = 'website',
+  alternates = true,
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const alt = (l: Lang) => new URL(langMeta[l].path, Astro.site);
-const ogImage = new URL(`/og-${lang}.png`, Astro.site);
+const ogImage = new URL(ogImagePath ?? `/og-${lang}.png`, Astro.site);
+const ogImageType = ogImage.pathname.endsWith('.png') ? 'image/png' : 'image/jpeg';
 // Kod iz Google Search Console (HTML tag metoda). Postavlja se u Vercel varijablama.
 const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || site.googleSiteVerification;
 ---
@@ -36,10 +52,9 @@ const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || si
       index && (
         <>
           <link rel="canonical" href={canonical} />
-          {LANGS.map((l) => (
-            <link rel="alternate" hreflang={langMeta[l].locale} href={alt(l)} />
-          ))}
-          <link rel="alternate" hreflang="x-default" href={alt('bs')} />
+          {alternates &&
+            LANGS.map((l) => <link rel="alternate" hreflang={langMeta[l].locale} href={alt(l)} />)}
+          {alternates && <link rel="alternate" hreflang="x-default" href={alt('bs')} />}
         </>
       )
     }
@@ -50,23 +65,26 @@ const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || si
     <meta name="theme-color" content="#eef1f3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#131b22" media="(prefers-color-scheme: dark)" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.fullName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:type" content={ogImageType} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={ui[lang].ogAlt} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content={langMeta[lang].og} />
-    {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={langMeta[l].og} />)}
+    {
+      alternates &&
+        LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={langMeta[l].og} />)
+    }
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={ui[lang].ogAlt} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <slot name="head" />
     <Analytics />
   </head>
